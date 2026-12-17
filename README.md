@@ -131,4 +131,45 @@ npm run dev
 
 Frontend URL: `http://localhost:5173`
 
-## 🧠
+
+
+## 🧠 Key Learning Outcomes
+
+This project focuses on applying full-stack development concepts through practical implementation.
+
+- REST API development
+- MVC-style backend architecture
+- Database schema and model design
+- Frontend and backend integration
+- React state management
+- Component composition and reusability
+- Props and callback props
+- Lifting state up
+- Controlled inputs
+- Conditional rendering
+- API error handling
+- Git and version control
+
+## 📌 Development Roadmap
+
+- [x] Backend setup
+- [x] MongoDB integration
+- [x] CRUD API development
+- [x] Frontend setup and routing
+- [x] Fetch and display notes
+- [x] Search functionality
+- [ ] Create Note integration
+- [ ] View Note integration
+- [ ] Edit Note integration
+- [ ] Delete Note integration
+- [ ] Final testing and UI improvements
+
+## 👩‍💻 Author
+
+**Krishna Bhavsar**
+
+GitHub: [@KrishnaaBhavsar](https://github.com/KrishnaaBhavsar)
+
+---
+
+Built as part of my hands-on full-stack development journey.
