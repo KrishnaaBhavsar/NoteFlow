@@ -1,0 +1,15 @@
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: #b0a7c7;
+}
+
+.note-card {
+    border-radius: 8px;
+    height: 185px;
+}
+
+.note-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
