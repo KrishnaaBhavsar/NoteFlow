@@ -6,3 +6,8 @@ export const getallNotes = async() =>{
     const response = await axios.get(`${API_URL}/notes`);
     return response.data.notes;
 }
+
+export const createNote = async(noteData)=>{
+    const response = await axios.post(`${API_URL}/notes`,noteData);
+    return response.data;
+}

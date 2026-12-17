@@ -1,15 +1,16 @@
 import { Link } from "react-router";
 
-const NoteForm = () => {
+const NoteForm = ({ title, setTitle, content, setContent, onSubmit, loading }) => {
     return (
-        <form>
+        <form onSubmit={onSubmit}>
             <div className="mb-4">
                 <input
                     type="text"
                     className="form-control shadow-none"
                     placeholder="Note Title"
                     aria-label="Note title"
-                    required
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
                 />
             </div>
 
@@ -19,7 +20,8 @@ const NoteForm = () => {
                     placeholder="Note Content..."
                     aria-label="Note content"
                     rows="4"
-                    required
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
                 />
             </div>
 
@@ -29,8 +31,14 @@ const NoteForm = () => {
                     Cancel
                 </Link>
 
-                <button type="submit" className="btn btn-primary">
-                    Save Note
+                <button type="submit" className="btn btn-primary" disabled={loading}>
+                    {loading && (
+                        <span
+                            className="spinner-border spinner-border-sm me-2"
+                            aria-hidden="true"
+                        ></span>
+                    )}
+                    {loading ? "Saving..." : "Save Note"}
                 </button>
 
             </div>
