@@ -1,6 +1,6 @@
 const Note = require("../models/notes");
 const mockNotes = require("../data/mockNotes");
-
+const mongoose = require("mongoose");
 
 module.exports.getAllNotes = async(req,res)=>{
     try{
@@ -44,10 +44,18 @@ module.exports.getNoteById = async(req,res)=>{
     try{
         let {id} = req.params;
 
+        if (!mongoose.isObjectIdOrHexString(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid note ID."
+            });
+        }
+        
         const note = await Note.findById(id);
 
+
         if(!note){
-            return res.status(400).json({
+            return res.status(404).json({
                 success:false,
                 message:"Note not found"
             });
@@ -63,7 +71,7 @@ module.exports.getNoteById = async(req,res)=>{
     }catch(error){
         return res.status(500).json({
             success:false,
-            message:error.message
+            message:"Internal Server error"
         });
     }
 };

@@ -1,4 +1,5 @@
 import { formatDate } from "../utils/formateDate";
+import {Link} from "react-router";
 
 const NoteCard = ({note}) => {
     return (
@@ -20,10 +21,10 @@ const NoteCard = ({note}) => {
                         </button>
 
                         <ul className="dropdown-menu dropdown-menu-end ">
-                            <li><button className="dropdown-item" type="button">
+                            <li><Link className="dropdown-item" to={`/notes/${note._id}`}>
                                 <i className="bi bi-eye me-2"></i>
                                 View
-                            </button>
+                            </Link>
                             </li>
                             <li><button className="dropdown-item" type="button">
                                 <i className="bi bi-pencil me-2"></i>
