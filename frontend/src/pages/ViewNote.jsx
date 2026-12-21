@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router";
-import { getNoteById } from "../services/noteService";
+import { Link, useParams, useNavigate } from "react-router";
+import { getNoteById, deleteNote } from "../services/noteService";
 import { formatDate } from "../utils/formateDate";
 const ViewNote = () => {
     const { id } = useParams();
@@ -9,6 +9,11 @@ const ViewNote = () => {
     const [note, setNote] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState("");
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchNote = async () => {
@@ -32,6 +37,29 @@ const ViewNote = () => {
         fetchNote();
     }, [id]);
 
+
+    const handleDelete = async () => {
+        if (deleting) return;
+
+        const confirmed = window.confirm("Are you sure you want to delete this note ?");
+
+        if (!confirmed) return;
+
+        setDeleteError("");
+        setDeleting(true);
+
+        try {
+            await deleteNote(id);
+            navigate("/");
+        } catch (error) {
+            setDeleteError(
+                error.response?.data?.message ||
+                "Unable to delete note. Please try again."
+            );
+        } finally {
+            setDeleting(false);
+        }
+    }
 
     // console.log(note);
 
@@ -100,6 +128,12 @@ const ViewNote = () => {
                                     {note.content}
                                 </p>
 
+                                {deleteError && (
+                                    <div className="alert alert-danger">
+                                        {deleteError}
+                                    </div>
+                                )}
+
                                 <hr />
 
                                 <div className="d-flex justify-content-end gap-2">
@@ -111,9 +145,11 @@ const ViewNote = () => {
                                         Edit Note
                                     </Link>
 
-                                    <button className="btn btn-outline-danger">
+                                    <button className="btn btn-outline-danger"
+                                        onClick={handleDelete}
+                                        disabled={deleting}>
                                         <i className="bi bi-trash me-2"></i>
-                                        Delete
+                                        {deleting ? "Deleting..." : "Delete"}
                                     </button>
                                 </div>
 

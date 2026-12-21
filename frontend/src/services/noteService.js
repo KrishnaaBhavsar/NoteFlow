@@ -16,3 +16,8 @@ export const getNoteById = async(id)=>{
     const response = await axios.get(`${API_URL}/notes/${id}`);
     return response.data.note;
 }
+
+export const deleteNote = async(id)=>{
+    const response = await axios.delete(`${API_URL}/notes/${id}`);
+    return response.data;
+}
