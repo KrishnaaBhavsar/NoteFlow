@@ -12,7 +12,6 @@ const ViewNote = () => {
 
     const [deleting, setDeleting] = useState(false);
     const [deleteError, setDeleteError] = useState("");
-
     const navigate = useNavigate();
 
     useEffect(() => {

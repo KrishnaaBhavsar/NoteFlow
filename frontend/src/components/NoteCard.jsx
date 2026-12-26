@@ -1,7 +1,7 @@
 import { formatDate } from "../utils/formateDate";
-import {Link} from "react-router";
+import { Link } from "react-router";
 
-const NoteCard = ({note}) => {
+const NoteCard = ({ note, onDelete, deletingId }) => {
     return (
         <div className="card note-card mt-5" style={{ width: "18rem" }}>
             <div className="card-body">
@@ -32,9 +32,13 @@ const NoteCard = ({note}) => {
                             </button>
                             </li>
                             <li><hr className="dropdown-divider" /></li>
-                            <li><button className="dropdown-item text-danger" type="button">
+                            <li><button className="dropdown-item text-danger" type="button"
+                                onClick={() => onDelete(note._id)}
+                                disabled={deletingId !== null}>
                                 <i className="bi bi-trash me-2"></i>
-                                Delete
+                                {deletingId === note._id
+                                    ? "Deleting..."
+                                    : "Delete"}
                             </button>
                             </li>
                         </ul>
